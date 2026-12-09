@@ -3,34 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>АИС «ОхотУчёт»</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>АИС «ОхотУчёт» — Управление</title>
+    <!-- Tailwind CSS -->
+    <script src="https://tailwindcss.com"></script>
+    <!-- Иконки Lucide (как в макете Figma) -->
+    <script src="https://unpkg.com"></script>
+    <!-- Шрифт Inter для аккуратной типографики -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+    {% block head %}{% endblock %}
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
-    <!-- Шапка -->
-    <header class="bg-slate-800 border-b border-slate-700 px-6 py-4 flex justify-between items-center">
-        <div class="flex items-center space-x-3">
-            <i class="fa-solid fa-tree text-emerald-400 text-2xl"></i>
-            <h1 class="text-xl font-bold text-white tracking-wide">ОхотУчёт <span class="text-xs text-emerald-400 font-normal px-2 py-0.5 bg-emerald-950 border border-emerald-800 rounded">MVP v1.0</span></h1>
-        </div>
-        <nav class="flex space-x-6 text-sm font-medium">
-            <a href="/" class="hover:text-emerald-400 transition">Дашборд</a>
-            <a href="/permissions" class="hover:text-emerald-400 transition">Разрешения</a>
-            <a href="/map" class="hover:text-emerald-400 transition">Карта</a>
-            <a href="/hunters" class="hover:text-emerald-400 transition">Охотники</a>
-            <a href="/reports" class="hover:text-emerald-400 transition">Отчеты</a>
-        </nav>
-    </header>
+<body class="bg-gray-50 text-gray-900 antialiased">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Левое боковое меню (Sidebar) -->
+        <aside class="w-64 bg-white border-r border-gray-200 flex flex-col shrink-0">
+            <!-- Логотип и название -->
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-green-700 rounded-lg flex items-center justify-center shrink-0">
+                        <i data-lucide="map" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-gray-900 font-semibold leading-tight">Охотхозяйство</h2>
+                        <p class="text-gray-500 text-sm">Управление</p>
+                    </div>
+                </div>
+            </div>
 
-    <!-- Основной контент -->
-    <main class="flex-grow p-6 max-w-7xl mx-auto w-full">
-        {% block content %}{% endblock %}
-    </main>
+            <!-- Навигация -->
+            <nav class="flex-1 p-4 overflow-y-auto">
+                <ul class="space-y-2" id="sidebar-nav">
+                    <li>
+                        <a href="/" class="nav-link flex items-center px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                            <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>
+                            Дашборд
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/permissions" class="nav-link flex items-center px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                            <i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>
+                            Разрешения
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/map" class="nav-link flex items-center px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                            <i data-lucide="map" class="w-5 h-5 mr-3"></i>
+                            Карта
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/hunters" class="nav-link flex items-center px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                            <i data-lucide="users" class="w-5 h-5 mr-3"></i>
+                            Охотники
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/reports" class="nav-link flex items-center px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                            <i data-lucide="file-text" class="w-5 h-5 mr-3"></i>
+                            Отчеты
+                        </a>
+                    </li>
+                </ul>
+            </nav>
 
-    <!-- Подвал -->
-    <footer class="bg-slate-800 border-t border-slate-700 py-4 text-center text-xs text-slate-400">
-        АИС «ОхотУчёт» &copy; 2026. Державинский университет.
-    </footer>
+            <!-- Профиль пользователя внизу -->
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center shrink-0">
+                        <i data-lucide="users" class="w-5 h-5 text-gray-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-gray-900 text-sm font-medium">Иван Петров</p>
+                        <p class="text-gray-500 text-xs">Руководитель</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Основная рабочая область -->
+        <main class="flex-1 overflow-y-auto flex flex-col">
+            <div class="p-8 flex-1">
+                {% block content %}{% endblock %}
+            </div>
+
+            <!-- Футер -->
+            <footer class="px-8 py-4 border-t border-gray-200 text-xs text-gray-400 flex justify-between items-center bg-white">
+                <span>АИС «ОхотУчёт» MVP v1.0</span>
+                <span>© 2026. Державинский университет.</span>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // Инициализация иконок Lucide
+        lucide.createIcons();
+
+        // Автоматическая подсветка активного пункта меню
+        const currentPath = window.location.pathname;
+        document.querySelectorAll('#sidebar-nav .nav-link').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPath || (href !== '/' && currentPath.startsWith(href))) {
+                link.classList.remove('text-gray-700', 'hover:bg-gray-50');
+                link.classList.add('bg-green-50', 'text-green-700');
+            }
+        });
+    </script>
+    {% block scripts %}{% endblock %}
 </body>
 </html>
