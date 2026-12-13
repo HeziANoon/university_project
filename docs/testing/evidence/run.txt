@@ -1,0 +1,101 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- python.exe
+cachedir: .pytest_cache
+rootdir: .
+collecting ... collected 32 items
+
+tests/test_pro15.py::test_flow[TC-01] FAILED                             [  3%]
+tests/test_pro15.py::test_flow[TC-02] FAILED                             [  6%]
+tests/test_pro15.py::test_flow[TC-03] FAILED                             [  9%]
+tests/test_pro15.py::test_flow[TC-04] FAILED                             [ 12%]
+tests/test_pro15.py::test_flow[TC-05] PASSED                             [ 15%]
+tests/test_pro15.py::test_flow[TC-06] PASSED                             [ 18%]
+tests/test_pro15.py::test_flow[TC-07] PASSED                             [ 21%]
+tests/test_pro15.py::test_flow[TC-08] PASSED                             [ 25%]
+tests/test_pro15.py::test_flow[TC-09] FAILED                             [ 28%]
+tests/test_pro15.py::test_flow[TC-10] FAILED                             [ 31%]
+tests/test_pro15.py::test_flow[TC-11] PASSED                             [ 34%]
+tests/test_pro15.py::test_flow[TC-12] PASSED                             [ 37%]
+tests/test_pro15.py::test_flow[TC-13] PASSED                             [ 40%]
+tests/test_pro15.py::test_flow[TC-14] PASSED                             [ 43%]
+tests/test_pro15.py::test_flow[TC-15] FAILED                             [ 46%]
+tests/test_pro15.py::test_flow[TC-16] PASSED                             [ 50%]
+tests/test_pro15.py::test_flow[TC-17] PASSED                             [ 53%]
+tests/test_pro15.py::test_flow[TC-18] PASSED                             [ 56%]
+tests/test_pro15.py::test_flow[TC-19] PASSED                             [ 59%]
+tests/test_pro15.py::test_flow[TC-20] PASSED                             [ 62%]
+tests/test_pro15.py::test_registry[TC-21] PASSED                         [ 65%]
+tests/test_pro15.py::test_registry[TC-22] PASSED                         [ 68%]
+tests/test_pro15.py::test_registry[TC-23] PASSED                         [ 71%]
+tests/test_pro15.py::test_registry[TC-24] PASSED                         [ 75%]
+tests/test_pro15.py::test_registry[TC-25] PASSED                         [ 78%]
+tests/test_pro15.py::test_registry[TC-26] PASSED                         [ 81%]
+tests/test_pro15.py::test_registry[TC-27] PASSED                         [ 84%]
+tests/test_pro15.py::test_registry[TC-28] PASSED                         [ 87%]
+tests/test_pro15.py::test_registry[TC-29] PASSED                         [ 90%]
+tests/test_pro15.py::test_registry[TC-30] PASSED                         [ 93%]
+tests/test_pro15.py::test_registry[TC-31] PASSED                         [ 96%]
+tests/test_pro15.py::test_registry[TC-32] PASSED                         [100%]
+
+================================== FAILURES ===================================
+______________________________ test_flow[TC-01] _______________________________
+tests\test_pro15.py:49: in test_flow
+    assert r.status_code == 200 and r.content.strip(), (url,r.status_code,len(r.content))
+E   AssertionError: ('/reports', 200, 0)
+E   assert (200 == 200 and b'')
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +  and   b'' = <built-in method strip of bytes object at 0x00007FFE11D763A8>()
+E    +    where <built-in method strip of bytes object at 0x00007FFE11D763A8> = b''.strip
+E    +      where b'' = <Response [200 OK]>.content
+______________________________ test_flow[TC-02] _______________________________
+tests\test_pro15.py:49: in test_flow
+    assert r.status_code == 200 and r.content.strip(), (url,r.status_code,len(r.content))
+E   AssertionError: ('/map', 200, 0)
+E   assert (200 == 200 and b'')
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +  and   b'' = <built-in method strip of bytes object at 0x00007FFE11D763A8>()
+E    +    where <built-in method strip of bytes object at 0x00007FFE11D763A8> = b''.strip
+E    +      where b'' = <Response [200 OK]>.content
+______________________________ test_flow[TC-03] _______________________________
+tests\test_pro15.py:49: in test_flow
+    assert r.status_code == 200 and r.content.strip(), (url,r.status_code,len(r.content))
+E   AssertionError: ('/hunters', 200, 0)
+E   assert (200 == 200 and b'')
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +  and   b'' = <built-in method strip of bytes object at 0x00007FFE11D763A8>()
+E    +    where <built-in method strip of bytes object at 0x00007FFE11D763A8> = b''.strip
+E    +      where b'' = <Response [200 OK]>.content
+______________________________ test_flow[TC-04] _______________________________
+tests\test_pro15.py:51: in test_flow
+    assert c.get('/').context['stats']['total_limit'] == 0
+E   assert 1 == 0
+______________________________ test_flow[TC-09] _______________________________
+tests\test_pro15.py:63: in test_flow
+    assert c.post(issue,data={**form, field:'   '}, follow_redirects=False).status_code == 422
+E   AssertionError: assert 303 == 422
+E    +  where 303 = <Response [303 See Other]>.status_code
+E    +    where <Response [303 See Other]> = post('/permissions/issue', data={'hunter_fio': '   ', 'animal_type': 'Лось'}, follow_redirects=False)
+E    +      where post = <starlette.testclient.TestClient object at 0x000002A867EC4490>.post
+______________________________ test_flow[TC-10] _______________________________
+tests\test_pro15.py:63: in test_flow
+    assert c.post(issue,data={**form, field:'   '}, follow_redirects=False).status_code == 422
+E   AssertionError: assert 303 == 422
+E    +  where 303 = <Response [303 See Other]>.status_code
+E    +    where <Response [303 See Other]> = post('/permissions/issue', data={'hunter_fio': 'Тестов Тест', 'animal_type': '   '}, follow_redirects=False)
+E    +      where post = <starlette.testclient.TestClient object at 0x000002A867DA7570>.post
+______________________________ test_flow[TC-15] _______________________________
+tests\test_pro15.py:77: in test_flow
+    assert second.status_code in (303,409), second.status_code
+E   AssertionError: 500
+E   assert 500 in (303, 409)
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+- generated xml file: .\results.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_pro15.py::test_flow[TC-01] - AssertionError: ('/reports', 2...
+FAILED tests/test_pro15.py::test_flow[TC-02] - AssertionError: ('/map', 200, 0)
+FAILED tests/test_pro15.py::test_flow[TC-03] - AssertionError: ('/hunters', 2...
+FAILED tests/test_pro15.py::test_flow[TC-04] - assert 1 == 0
+FAILED tests/test_pro15.py::test_flow[TC-09] - AssertionError: assert 303 == 422
+FAILED tests/test_pro15.py::test_flow[TC-10] - AssertionError: assert 303 == 422
+FAILED tests/test_pro15.py::test_flow[TC-15] - AssertionError: 500
+================== 7 failed, 25 passed, 3 warnings in 6.59s ===================

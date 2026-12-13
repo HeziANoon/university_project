@@ -1,0 +1,8 @@
+UI-01 PASS
+UI-02 PASS
+UI-03 200 0 bytes
+Traceback (most recent call last):
+  File ".\tests\browser_check.py", line 50, in <module>
+    assert page.locator('body').inner_text().strip(), 'Empty reports page'
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+AssertionError: Empty reports page
