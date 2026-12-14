@@ -42,6 +42,7 @@ class PermissionRepository:
             select(
                 Permission.fio.label("hunter_fio"),
                 func.count(Permission.id).label("total_permits"),
+                func.sum(case((Permission.status == "Активно", 1), else_=0)).label("active_permits"),
             ).group_by(Permission.fio)
         )
         return result.all()
