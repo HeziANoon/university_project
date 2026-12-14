@@ -1,6 +1,7 @@
-from sqlalchemy import Column, Integer, String, DateTime, func
-from database import Base
+from sqlalchemy import Column, Integer, String, DateTime
 from datetime import datetime
+from app.core.database import Base
+
 
 class Permission(Base):
     __tablename__ = "permissions"
@@ -12,6 +13,7 @@ class Permission(Base):
     animal = Column(String, nullable=False)
     status = Column(String, nullable=False, default="Активно")
 
+
 class Quota(Base):
     __tablename__ = "quotas"
 
@@ -19,6 +21,7 @@ class Quota(Base):
     animal_type = Column(String, unique=True, nullable=False)
     current = Column(Integer, default=0)
     total = Column(Integer, nullable=False)
+
 
 class HarvestEvent(Base):
     __tablename__ = "harvest_events"
