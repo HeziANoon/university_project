@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Заголовок и кнопка печати -->
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Отчёты и аналитика</h1>
+            <p class="text-sm text-gray-500 mt-1">Сводка по освоению сезонных лимитов добычи охотничьих ресурсов</p>
+        </div>
+        <button onclick="window.print()" class="bg-green-700 hover:bg-green-800 text-white font-medium px-4 py-2.5 rounded-lg text-sm transition flex items-center gap-2 cursor-pointer shadow-sm">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            Печать отчёта
+        </button>
+    </div>
+
+    <!-- Графические полосы прогресса по видам дичи -->
+    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-5">
+        <h3 class="text-base font-semibold text-gray-900">Добыча по видам (лимит / освоено)</h3>
+        
+        <div class="space-y-4">
+            {% for i in range(report_data.labels | length) %}
+            {% set label = report_data.labels[i] %}
+            {% set current = report_data.current[i] %}
+            {% set total = report_data.total[i] %}
+            {% set percent = ((current / total) * 100) | round(1) if total > 0 else 0 %}
+            <div>
+                <div class="flex justify-between text-sm mb-1.5">
+                    <span class="font-medium text-gray-800">{{ label }}</span>
+                    <span class="text-gray-600">
+                        <strong class="text-gray-900">{{ current }}</strong> из {{ total }} ос. ({{ percent }}%)
+                    </span>
+                </div>
+                <div class="w-full bg-gray-100 h-3 rounded-full overflow-hidden">
+                    <div class="bg-green-600 h-full rounded-full transition-all duration-500" style="width: {{ percent }}%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Детализированная таблица отчёта -->
+    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+            <h3 class="text-sm font-semibold text-gray-800 uppercase tracking-wider">Ведомость исполнения квот</h3>
+        </div>
+        <table class="w-full text-left text-sm text-gray-600">
+            <thead class="bg-gray-50 text-gray-500 uppercase text-xs font-semibold border-b border-gray-200">
+                <tr>
+                    <th class="px-6 py-3.5">Вид охотничьего ресурса</th>
+                    <th class="px-6 py-3.5">Утверждённая квота</th>
+                    <th class="px-6 py-3.5">Добыто за сезон</th>
+                    <th class="px-6 py-3.5">Остаток лимита</th>
+                    <th class="px-6 py-3.5 text-right">Освоение</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                {% for i in range(report_data.labels | length) %}
+                {% set label = report_data.labels[i] %}
+                {% set current = report_data.current[i] %}
+                {% set total = report_data.total[i] %}
+                {% set left = total - current %}
+                {% set percent = ((current / total) * 100) | round(1) if total > 0 else 0 %}
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="px-6 py-4 font-medium text-gray-900">{{ label }}</td>
+                    <td class="px-6 py-4">{{ total }} ос.</td>
+                    <td class="px-6 py-4 text-green-700 font-semibold">{{ current }} ос.</td>
+                    <td class="px-6 py-4">{{ left if left >= 0 else 0 }} ос.</td>
+                    <td class="px-6 py-4 text-right">
+                        <span class="px-2.5 py-1 bg-green-50 text-green-700 border border-green-200 rounded-full text-xs font-medium">
+                            {{ percent }}%
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
