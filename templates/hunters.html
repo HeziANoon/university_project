@@ -41,9 +41,15 @@
                         </span>
                     </td>
                     <td class="px-6 py-4 text-right">
+                        {% if hunter.active_permits and hunter.active_permits > 0 %}
                         <span class="px-2.5 py-1 bg-green-50 text-green-700 border border-green-200 rounded-full text-xs font-medium">
-                            Активен
+                            Активен ({{ hunter.active_permits }} акт.)
                         </span>
+                        {% else %}
+                        <span class="px-2.5 py-1 bg-gray-100 text-gray-600 border border-gray-200 rounded-full text-xs font-medium">
+                            Нет активных
+                        </span>
+                        {% endif %}
                     </td>
                 </tr>
                 {% else %}
