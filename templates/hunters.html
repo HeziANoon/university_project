@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Заголовок и поиск -->
+    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Реестр охотников</h1>
+            <p class="text-sm text-gray-500 mt-1">Список зарегистрированных охотников и количество выданных разрешений</p>
+        </div>
+        <div class="relative w-full sm:w-64">
+            <input type="text" id="hunterSearch" onkeyup="filterHunters()" placeholder="Поиск по ФИО..." class="w-full bg-white border border-gray-300 rounded-lg pl-9 pr-3 py-2 text-sm text-gray-900 focus:outline-none focus:border-green-600 shadow-sm">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-2.5"></i>
+        </div>
+    </div>
+
+    <!-- Таблица охотников -->
+    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+        <table class="w-full text-left text-sm text-gray-600" id="huntersTable">
+            <thead class="bg-gray-50 text-gray-500 uppercase text-xs font-semibold border-b border-gray-200">
+                <tr>
+                    <th class="px-6 py-3.5 w-16">№</th>
+                    <th class="px-6 py-3.5">ФИО Охотника</th>
+                    <th class="px-6 py-3.5">Выдано разрешений</th>
+                    <th class="px-6 py-3.5 text-right">Статус в базе</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                {% for hunter in hunters %}
+                <tr class="hover:bg-gray-50 transition hunter-row">
+                    <td class="px-6 py-4 text-gray-400 font-mono text-xs">{{ loop.index }}</td>
+                    <td class="px-6 py-4 font-medium text-gray-900 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-semibold text-xs shrink-0">
+                            {{ hunter.hunter_fio[0] if hunter.hunter_fio else 'О' }}
+                        </div>
+                        <span class="hunter-name">{{ hunter.hunter_fio }}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="px-2.5 py-1 bg-gray-100 text-gray-800 rounded-md text-xs font-semibold">
+                            {{ hunter.total_permits }} шт.
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <span class="px-2.5 py-1 bg-green-50 text-green-700 border border-green-200 rounded-full text-xs font-medium">
+                            Активен
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="px-6 py-8 text-center text-gray-400">
+                        Пока нет данных об охотниках. Выдайте первое разрешение в разделе ?Разрешения?.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function filterHunters() {
+    const query = document.getElementById('hunterSearch').value.toLowerCase();
+    document.querySelectorAll('.hunter-row').forEach(row => {
+        const name = row.querySelector('.hunter-name').textContent.toLowerCase();
+        row.style.display = name.includes(query) ? '' : 'none';
+    });
+}
+</script>
+{% endblock %}
