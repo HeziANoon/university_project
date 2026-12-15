@@ -31,5 +31,6 @@ class HarvestEvent(Base):
     animal = Column(String, nullable=False)
     district = Column(String, nullable=True)
     timestamp = Column(DateTime, default=datetime.utcnow)
+    weight_kg = Column(Integer, nullable=True)
     image_url = Column(String, nullable=True)
     status = Column(String, default="На модерации")

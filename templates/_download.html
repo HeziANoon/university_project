@@ -1,0 +1,33 @@
+<!-- Общий скрипт: кнопки с data-download скачивают файл с сервера и показывают ошибку, если сервер не ответил -->
+<div id="toast" class="fixed bottom-6 right-6 hidden bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-lg shadow-xl z-50"></div>
+<script>
+document.querySelectorAll('[data-download]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+        const label = btn.querySelector('span');
+        const oldText = label.textContent;
+        btn.disabled = true;
+        label.textContent = 'Формируем…';
+        try {
+            const res = await fetch(btn.dataset.download);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const blob = await res.blob();
+            const match = /filename="?([^";]+)"?/.exec(res.headers.get('Content-Disposition') || '');
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = match ? match[1] : 'report.csv';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(a.href);
+        } catch (err) {
+            const t = document.getElementById('toast');
+            t.textContent = 'Не удалось скачать отчёт: ' + err.message;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 4000);
+        } finally {
+            btn.disabled = false;
+            label.textContent = oldText;
+        }
+    });
+});
+</script>

@@ -11,5 +11,6 @@ class HarvestEventOut(BaseModel):
     animal: str
     district: Optional[str] = None
     timestamp: datetime
+    weight_kg: Optional[int] = None
     image_url: Optional[str] = None
     status: str

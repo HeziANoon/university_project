@@ -1,6 +1,13 @@
 {% extends "base.html" %}
 
 {% block content %}
+{% set badge = {
+    'Лось': 'bg-amber-100 text-amber-800',
+    'Кабан': 'bg-orange-100 text-orange-800',
+    'Олень': 'bg-blue-100 text-blue-800'
+} %}
+{% set pins = [(18, 28), (73, 15), (57, 42), (42, 68), (79, 78), (22, 88)] %}
+
 <div class="space-y-8">
     <!-- Заголовок страницы (как в макете Figma) -->
     <div>
@@ -23,8 +30,9 @@
                 <span class="text-sm font-normal text-gray-500">/ {{ stats.total_limit }} ос.</span>
             </p>
             <div class="w-full bg-gray-100 h-2 rounded-full mt-4 overflow-hidden">
-                <div class="bg-green-600 h-full rounded-full transition-all duration-500" style="width: {{ stats.progress_percent }}%"></div>
+                <div class="bg-green-600 h-full rounded-full transition-all duration-500" style="width: {{ [stats.progress_percent, 100] | min }}%"></div>
             </div>
+            <p class="text-xs text-gray-500 mt-3">+{{ stats.week_count }} за последнюю неделю</p>
         </div>
 
         <!-- Карточка 2: Активных разрешений -->
@@ -55,6 +63,70 @@
         </div>
     </div>
 
+
+    <!-- График и карта -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+            <h2 class="text-xl text-slate-900">Добыча по видам</h2>
+            <p class="text-gray-600 mt-1">Сравнение с квотами на сезон</p>
+            <div class="h-72 mt-6"><canvas id="speciesChart"></canvas></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+            <h2 class="text-xl text-slate-900">Карта добычи</h2>
+            <p class="text-gray-600 mt-1">Места последних добыч в угодьях</p>
+            <div class="relative h-72 mt-6 rounded-2xl border-2 border-green-200 overflow-hidden bg-gradient-to-br from-green-50 to-green-100">
+                <div class="absolute -left-10 top-0 w-56 h-56 rounded-full bg-green-200/50 blur-3xl"></div>
+                <div class="absolute right-0 bottom-0 w-64 h-64 rounded-full bg-green-300/50 blur-3xl"></div>
+                <svg class="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <path d="M0 62 C 25 52, 45 56, 65 60 S 90 62, 100 60" fill="none" stroke="#86efac" stroke-width="0.8" stroke-dasharray="3 2" vector-effect="non-scaling-stroke" style="stroke-width:3px"/>
+                </svg>
+                {% for e in stats.events[:6] %}
+                <span class="absolute -translate-x-1/2 -translate-y-full"
+                      style="left: {{ pins[loop.index0][0] }}%; top: {{ pins[loop.index0][1] }}%"
+                      title="{{ e.hunter_fio }} — {{ e.animal }}{% if e.district %}, {{ e.district }}{% endif %}">
+                    <i data-lucide="map-pin" class="w-8 h-8 text-red-600 fill-red-200"></i>
+                </span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Последние активности -->
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <h2 class="text-xl text-slate-900">Последние активности</h2>
+        <p class="text-gray-600 mt-1">Записи о добыче от охотников</p>
+
+        <div class="mt-6 space-y-4">
+            {% for e in stats.events %}
+            {% set approved = e.status in ('Одобрено', 'Подтверждено') %}
+            <div class="flex items-center justify-between gap-4 bg-gray-50 rounded-2xl px-5 py-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-green-700 text-white flex items-center justify-center text-lg shrink-0">
+                        {{ e.hunter_fio.split()[:2] | map('first') | join('') | upper }}
+                    </div>
+                    <div>
+                        <p class="text-slate-900 flex items-center gap-3 flex-wrap">
+                            {{ e.hunter_fio }}
+                            <span class="text-xs font-medium px-3 py-1 rounded-full {{ badge.get(e.animal, 'bg-gray-100 text-gray-700') }}">{{ e.animal }}</span>
+                        </p>
+                        <p class="text-sm text-gray-600 mt-1">
+                            {{ e.timestamp | ru_datetime }}{% if e.weight_kg %} • {{ e.weight_kg }} кг{% endif %}
+                        </p>
+                    </div>
+                </div>
+                {% if approved %}
+                <span class="text-sm font-medium px-3 py-1 rounded-full border border-green-200 bg-green-50 text-green-700">Одобрено</span>
+                {% else %}
+                <span class="text-sm font-medium px-3 py-1 rounded-full border border-yellow-200 bg-yellow-50 text-yellow-700">Ожидает</span>
+                {% endif %}
+            </div>
+            {% else %}
+            <p class="text-gray-500 py-6 text-center">Записей о добыче пока нет</p>
+            {% endfor %}
+        </div>
+    </div>
+
     <!-- Быстрые действия / переходы -->
     <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
         <h3 class="text-base font-semibold text-gray-900 mb-4">Быстрый переход к разделам</h3>
@@ -78,4 +150,28 @@
         </div>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+if (window.Chart) {
+    new Chart(document.getElementById('speciesChart'), {
+        type: 'bar',
+        data: {
+            labels: {{ stats.quotas | map(attribute='animal_type') | list | tojson }},
+            datasets: [
+                { label: 'Добыто', data: {{ stats.quotas | map(attribute='current') | list | tojson }}, backgroundColor: '#16a34a', borderRadius: 4 },
+                { label: 'Квота', data: {{ stats.quotas | map(attribute='total') | list | tojson }}, backgroundColor: '#93c5fd', borderRadius: 4 },
+            ],
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { color: '#4b5563', usePointStyle: true } } },
+            scales: {
+                x: { ticks: { color: '#4b5563' }, grid: { color: '#e5e7eb', borderDash: [4, 4] } },
+                y: { beginAtZero: true, ticks: { color: '#6b7280' }, grid: { color: '#e5e7eb', borderDash: [4, 4] } },
+            },
+        },
+    });
+}
+</script>
 {% endblock %}

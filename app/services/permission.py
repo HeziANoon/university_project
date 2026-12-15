@@ -11,7 +11,11 @@ class PermissionService:
         self.repo = PermissionRepository(db)
 
     async def issue(self, data: PermissionCreate) -> Permission:
-        number = f"РЗР-2026-{random.randint(1000, 9999)}"
+        # Номер уникален: при коллизии генерируем заново
+        while True:
+            number = f"РЗР-2026-{random.randint(1000, 9999)}"
+            if not await self.repo.number_exists(number):
+                break
         date = datetime.now().strftime("%Y-%m-%d")
 
         permission = Permission(

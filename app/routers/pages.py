@@ -1,12 +1,10 @@
 from fastapi import APIRouter, Request, Depends
 from fastapi.responses import HTMLResponse
-from fastapi.templating import Jinja2Templates
-from app.core.config import settings
+from app.core.templates import templates
 from app.deps import get_dashboard_service
 from app.services.dashboard import DashboardService
 
 router = APIRouter(tags=["pages"])
-templates = Jinja2Templates(directory=settings.TEMPLATES_DIR)
 
 
 @router.get("/", response_class=HTMLResponse)
