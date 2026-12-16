@@ -2,27 +2,33 @@
 
 {% block content %}
 <div class="space-y-6">
-    <!-- á†£Æ´Æ¢Æ™ ® ØÆ®·™ -->
+    <!-- –ó–∞–≥–æ–ª–æ–≤–æ–∫ –∏ –ø–æ–∏—Å–∫ -->
     <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-gray-900">ê••·‚‡ ÆÂÆ‚≠®™Æ¢</h1>
-            <p class="text-sm text-gray-500 mt-1">ëØ®·Æ™ ß†‡•£®·‚‡®‡Æ¢†≠≠ÎÂ ÆÂÆ‚≠®™Æ¢ ® ™Æ´®Á•·‚¢Æ ¢Î§†≠≠ÎÂ ‡†ß‡•Ë•≠®©</p>
+            <h1 class="text-2xl font-bold text-gray-900">–†–µ–µ—Å—Ç—Ä –æ—Ö–æ—Ç–Ω–∏–∫–æ–≤</h1>
+            <p class="text-sm text-gray-500 mt-1">–°–ø–∏—Å–æ–∫ –∑–∞—Ä–µ–≥–∏—Å—Ç—Ä–∏—Ä–æ–≤–∞–Ω–Ω—ã—Ö –æ—Ö–æ—Ç–Ω–∏–∫–æ–≤ –∏ –∫–æ–ª–∏—á–µ—Å—Ç–≤–æ –≤—ã–¥–∞–Ω–Ω—ã—Ö —Ä–∞–∑—Ä–µ—à–µ–Ω–∏–π</p>
         </div>
-        <div class="relative w-full sm:w-64">
-            <input type="text" id="hunterSearch" onkeyup="filterHunters()" placeholder="èÆ®·™ ØÆ îàé..." class="w-full bg-white border border-gray-300 rounded-lg pl-9 pr-3 py-2 text-sm text-gray-900 focus:outline-none focus:border-green-600 shadow-sm">
-            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-2.5"></i>
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+            <div class="relative w-full sm:w-64">
+                <input type="text" id="hunterSearch" onkeyup="filterHunters()" placeholder="–ü–æ–∏—Å–∫ –ø–æ –§–ò–û..." class="w-full bg-white border border-gray-300 rounded-lg pl-9 pr-3 py-2 text-sm text-gray-900 focus:outline-none focus:border-green-600 shadow-sm">
+                <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-2.5"></i>
+            </div>
+            <button data-download="/api/reports/hunters.csv" class="download-btn bg-green-700 hover:bg-green-800 text-white font-medium px-4 py-2 rounded-lg text-sm transition flex items-center gap-2 cursor-pointer shadow-sm shrink-0">
+                <i data-lucide="download" class="w-4 h-4"></i> <span>–°–∫–∞—á–∞—Ç—å CSV</span>
+            </button>
         </div>
     </div>
 
-    <!-- í†°´®Ê† ÆÂÆ‚≠®™Æ¢ -->
+    <!-- –¢–∞–±–ª–∏—Ü–∞ –æ—Ö–æ—Ç–Ω–∏–∫–æ–≤ -->
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
         <table class="w-full text-left text-sm text-gray-600" id="huntersTable">
             <thead class="bg-gray-50 text-gray-500 uppercase text-xs font-semibold border-b border-gray-200">
                 <tr>
-                    <th class="px-6 py-3.5 w-16">¸</th>
-                    <th class="px-6 py-3.5">îàé éÂÆ‚≠®™†</th>
-                    <th class="px-6 py-3.5">ÇÎ§†≠Æ ‡†ß‡•Ë•≠®©</th>
-                    <th class="px-6 py-3.5 text-right">ë‚†‚„· ¢ °†ß•</th>
+                    <th class="px-6 py-3.5 w-16">‚Ññ</th>
+                    <th class="px-6 py-3.5">–§–ò–û –û—Ö–æ—Ç–Ω–∏–∫–∞</th>
+                    <th class="px-6 py-3.5">–í—ã–¥–∞–Ω–æ —Ä–∞–∑—Ä–µ—à–µ–Ω–∏–π</th>
+                    <th class="px-6 py-3.5">–ü–æ—Å–ª–µ–¥–Ω—è—è –≤—ã–¥–∞—á–∞</th>
+                    <th class="px-6 py-3.5 text-right">–°—Ç–∞—Ç—É—Å –≤ –±–∞–∑–µ</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-200">
@@ -31,31 +37,32 @@
                     <td class="px-6 py-4 text-gray-400 font-mono text-xs">{{ loop.index }}</td>
                     <td class="px-6 py-4 font-medium text-gray-900 flex items-center gap-3">
                         <div class="w-8 h-8 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-semibold text-xs shrink-0">
-                            {{ hunter.hunter_fio[0] if hunter.hunter_fio else 'é' }}
+                            {{ hunter.hunter_fio[0] if hunter.hunter_fio else '–û' }}
                         </div>
                         <span class="hunter-name">{{ hunter.hunter_fio }}</span>
                     </td>
                     <td class="px-6 py-4">
                         <span class="px-2.5 py-1 bg-gray-100 text-gray-800 rounded-md text-xs font-semibold">
-                            {{ hunter.total_permits }} Ë‚.
+                            {{ hunter.total_permits }} —à—Ç.
                         </span>
                     </td>
+                    <td class="px-6 py-4 text-gray-600">{{ hunter.last_date or "‚Äî" }}</td>
                     <td class="px-6 py-4 text-right">
                         {% if hunter.active_permits and hunter.active_permits > 0 %}
                         <span class="px-2.5 py-1 bg-green-50 text-green-700 border border-green-200 rounded-full text-xs font-medium">
-                            Ä™‚®¢•≠ ({{ hunter.active_permits }} †™‚.)
+                            –ê–∫—Ç–∏–≤–µ–Ω ({{ hunter.active_permits }} –∞–∫—Ç.)
                         </span>
                         {% else %}
                         <span class="px-2.5 py-1 bg-gray-100 text-gray-600 border border-gray-200 rounded-full text-xs font-medium">
-                            ç•‚ †™‚®¢≠ÎÂ
+                            –ù–µ—Ç –∞–∫—Ç–∏–≤–Ω—ã—Ö
                         </span>
                         {% endif %}
                     </td>
                 </tr>
                 {% else %}
                 <tr>
-                    <td colspan="4" class="px-6 py-8 text-center text-gray-400">
-                        èÆ™† ≠•‚ §†≠≠ÎÂ Æ° ÆÂÆ‚≠®™†Â. ÇÎ§†©‚• Ø•‡¢Æ• ‡†ß‡•Ë•≠®• ¢ ‡†ß§•´• ?ê†ß‡•Ë•≠®Ô?.
+                    <td colspan="5" class="px-6 py-8 text-center text-gray-400">
+                        –ü–æ–∫–∞ –Ω–µ—Ç –¥–∞–Ω–Ω—ã—Ö –æ–± –æ—Ö–æ—Ç–Ω–∏–∫–∞—Ö. –í—ã–¥–∞–π—Ç–µ –ø–µ—Ä–≤–æ–µ —Ä–∞–∑—Ä–µ—à–µ–Ω–∏–µ –≤ —Ä–∞–∑–¥–µ–ª–µ ¬´–†–∞–∑—Ä–µ—à–µ–Ω–∏—è¬ª.
                     </td>
                 </tr>
                 {% endfor %}
@@ -73,4 +80,5 @@ function filterHunters() {
     });
 }
 </script>
+{% include "_download.html" %}
 {% endblock %}

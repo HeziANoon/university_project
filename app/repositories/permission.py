@@ -1,4 +1,4 @@
-from sqlalchemy import select, update, func
+from sqlalchemy import select, update, func, case
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.models import Permission
 
@@ -17,9 +17,17 @@ class PermissionRepository:
         result = await self.db.execute(select(Permission).order_by(Permission.id.desc()))
         return list(result.scalars().all())
 
+    async def get_all_asc(self) -> list[Permission]:
+        result = await self.db.execute(select(Permission).order_by(Permission.id))
+        return list(result.scalars().all())
+
     async def get_by_number(self, number: str) -> Permission | None:
         result = await self.db.execute(select(Permission).where(Permission.number == number))
         return result.scalar_one_or_none()
+
+    async def number_exists(self, number: str) -> bool:
+        result = await self.db.execute(select(Permission.id).where(Permission.number == number))
+        return result.first() is not None
 
     async def revoke(self, number: str) -> int:
         query = (
@@ -43,6 +51,9 @@ class PermissionRepository:
                 Permission.fio.label("hunter_fio"),
                 func.count(Permission.id).label("total_permits"),
                 func.sum(case((Permission.status == "Активно", 1), else_=0)).label("active_permits"),
-            ).group_by(Permission.fio)
+                func.max(Permission.date).label("last_date"),
+            )
+            .group_by(Permission.fio)
+            .order_by(Permission.fio)
         )
         return result.all()

@@ -1,13 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException, Form, Request
 from fastapi.responses import RedirectResponse, HTMLResponse
-from fastapi.templating import Jinja2Templates
-from app.core.config import settings
+from app.core.templates import templates
 from app.deps import get_permission_service
 from app.services.permission import PermissionService
 from app.schemas.permission import PermissionCreate
 
 router = APIRouter(prefix="/permissions", tags=["permissions"])
-templates = Jinja2Templates(directory=settings.TEMPLATES_DIR)
 
 
 @router.get("", response_class=HTMLResponse)

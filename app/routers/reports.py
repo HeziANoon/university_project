@@ -1,11 +1,9 @@
 from fastapi import APIRouter, Depends, Request
-from fastapi.templating import Jinja2Templates
-from app.core.config import settings
+from app.core.templates import templates
 from app.deps import get_report_service
 from app.services.report import ReportService
 
 router = APIRouter(prefix="/reports", tags=["reports"])
-templates = Jinja2Templates(directory=settings.TEMPLATES_DIR)
 
 
 @router.get("")

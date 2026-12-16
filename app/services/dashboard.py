@@ -16,8 +16,10 @@ class DashboardService:
         active_permissions = await self.permission_repo.count_active()
         quotas = await self.quota_repo.get_all()
         events = await self.harvest_repo.get_recent(5)
+        week_count = await self.harvest_repo.count_since(7)
 
         return {
+            "week_count": week_count,
             "total_harvested": total_harvested,
             "total_limit": total_limit,
             "active_permissions": active_permissions,
